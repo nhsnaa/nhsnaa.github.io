@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Editor — Achievement Log</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  /* ---------- editor-only styles ---------- */
+  body{background:var(--bg)}
+  .ed-wrap{max-width:980px;margin-inline:auto;padding:32px 24px 90px;position:relative;z-index:1}
+  .ed-top{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+  .ed-top h1{font-size:1.7rem;letter-spacing:-.03em;margin-bottom:6px}
+  .ed-top p{color:var(--muted);font-size:.88rem;max-width:60ch}
+  .ed-badge{
+    font-family:"JetBrains Mono",monospace;font-size:.62rem;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--cyan);border:1px solid rgba(56,225,255,.3);
+    background:rgba(56,225,255,.07);border-radius:6px;padding:5px 10px;white-space:nowrap;
+  }
+  .tabs{display:flex;gap:6px;margin-bottom:20px;flex-wrap:wrap}
+  .tab{
+    font:inherit;font-size:.84rem;padding:8px 15px;border-radius:9px;cursor:pointer;
+    border:1px solid var(--line);background:transparent;color:var(--muted);
+    transition:all .2s var(--ease);
+  }
+  .tab:hover{color:var(--text);background:rgba(255,255,255,.04)}
+  .tab[aria-selected="true"]{
+    color:#04121a;font-weight:600;border-color:transparent;
+    background:linear-gradient(135deg,var(--cyan),#59c6ff);
+  }
+  .card{
+    border:1px solid var(--line);border-radius:16px;
+    background:linear-gradient(170deg,rgba(13,20,34,.9),rgba(9,14,24,.94));
+    padding:24px;margin-bottom:16px;
+  }
+  .card h2{font-size:.74rem;text-transform:uppercase;letter-spacing:.14em;
+    font-family:"JetBrains Mono",monospace;font-weight:400;color:var(--muted-2);margin-bottom:18px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+  .field label{font-size:.75rem;color:var(--muted);letter-spacing:.02em}
+  .field .hint{font-size:.7rem;color:var(--muted-2)}
+  input[type="text"],input[type="date"],input[type="url"],input[type="password"],select,textarea{
+    width:100%;font:inherit;font-size:.88rem;color:var(--text);
+    background:rgba(6,10,18,.75);border:1px solid var(--line-strong);
+    border-radius:9px;padding:10px 12px;outline:none;
+    transition:border-color .2s,box-shadow .2s;
+  }
+  input:focus,select:focus,textarea:focus{
+    border-color:rgba(56,225,255,.55);box-shadow:0 0 0 3px rgba(56,225,255,.09);
+  }
+  textarea{resize:vertical;min-height:92px;line-height:1.6}
+  select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#8b9ab4 50%),
+    linear-gradient(135deg,#8b9ab4 50%,transparent 50%);
+    background-position:calc(100% - 18px) 18px,calc(100% - 13px) 18px;
+    background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+  input[type="file"]{font-size:.8rem;color:var(--muted)}
+  input[type="file"]::file-selector-button{
+    font:inherit;font-size:.8rem;margin-right:10px;padding:7px 12px;
+    border-radius:8px;border:1px solid var(--line-strong);cursor:pointer;
+    background:rgba(255,255,255,.05);color:#cfdaea;
+  }
+  .row-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px}
+  .btn-sm{
+    font:inherit;font-size:.82rem;padding:9px 16px;border-radius:9px;cursor:pointer;
+    border:1px solid var(--line-strong);background:rgba(255,255,255,.04);color:#cfdaea;
+    transition:all .2s var(--ease);
+  }
+  .btn-sm:hover{background:rgba(255,255,255,.09);border-color:rgba(56,225,255,.4);color:#fff}
+  .btn-accent{
+    background:linear-gradient(135deg,var(--cyan),#59c6ff);color:#04121a;
+    border-color:transparent;font-weight:600;
+  }
+  .btn-accent:hover{filter:brightness(1.07);color:#04121a}
+  .btn-danger:hover{border-color:rgba(255,110,110,.55);color:#ffb3b3;background:rgba(255,90,90,.09)}
+  .ed-list{display:grid;gap:9px;margin-top:6px}
+  .ed-item{
+    display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;
+    padding:11px 13px;border-radius:10px;border:1px solid var(--line);
+    background:rgba(255,255,255,.02);
+  }
+  .ed-item .when{font-family:"JetBrains Mono",monospace;font-size:.7rem;color:var(--muted-2);white-space:nowrap}
+  .ed-item .t{font-size:.85rem;color:#dce6f6;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ed-item .t small{display:block;font-size:.68rem;color:var(--muted-2);margin-top:2px}
+  .ed-item .acts{display:flex;gap:6px}
+  .icon-btn{
+    width:30px;height:30px;display:grid;place-items:center;border-radius:7px;cursor:pointer;
+    border:1px solid var(--line);background:transparent;color:var(--muted);
+    font-size:.8rem;transition:all .2s;
+  }
+  .icon-btn:hover{color:#fff;border-color:var(--line-strong);background:rgba(255,255,255,.06)}
+  .icon-btn.del:hover{color:#ff9b9b;border-color:rgba(255,110,110,.4);background:rgba(255,90,90,.1)}
+  .thumb{
+    margin-top:12px;max-width:260px;border-radius:10px;overflow:hidden;
+    border:1px solid var(--line-strong);position:relative;
+  }
+  .thumb img{width:100%;display:block}
+  .thumb button{
+    position:absolute;top:6px;right:6px;font:inherit;font-size:.68rem;
+    padding:4px 9px;border-radius:6px;cursor:pointer;color:#fff;
+    background:rgba(0,0,0,.7);border:1px solid rgba(255,255,255,.2);
+  }
+  .publish{border-color:rgba(56,225,255,.25)}
+  .status{
+    font-size:.8rem;margin-top:12px;padding:10px 13px;border-radius:9px;
+    border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--muted);
+    display:none;line-height:1.5;
+  }
+  .status.show{display:block}
+  .status.ok{border-color:rgba(154,230,110,.35);color:#dcf5cd;background:rgba(154,230,110,.07)}
+  .status.err{border-color:rgba(255,110,110,.4);color:#ffc9c9;background:rgba(255,90,90,.08)}
+  .steps{counter-reset:s;display:grid;gap:8px;margin:0;padding:0;list-style:none}
+  .steps li{
+    counter-increment:s;font-size:.82rem;color:var(--muted);
+    padding-left:28px;position:relative;line-height:1.6;
+  }
+  .steps li::before{
+    content:counter(s);position:absolute;left:0;top:1px;
+    width:19px;height:19px;border-radius:50%;display:grid;place-items:center;
+    font-family:"JetBrains Mono",monospace;font-size:.62rem;color:var(--cyan);
+    border:1px solid rgba(56,225,255,.35);background:rgba(56,225,255,.08);
+  }
+  .steps code{
+    font-family:"JetBrains Mono",monospace;font-size:.76rem;color:#cfe6ff;
+    background:rgba(88,166,255,.1);padding:1px 5px;border-radius:4px;
+  }
+  .warn{
+    font-size:.78rem;color:#ffd9a8;border-left:2px solid rgba(255,180,80,.45);
+    padding-left:11px;margin-top:10px;line-height:1.6;
+  }
+  .hidden{display:none!important}
+  @media (max-width:640px){
+    .grid2{grid-template-columns:1fr}
+    .ed-item{grid-template-columns:1fr auto}
+    .ed-item .when{grid-column:1/-1}
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-glow" aria-hidden="true"></div>
+
+<div class="ed-wrap">
+  <div class="ed-top">
+    <div>
+      <h1>Achievement log editor</h1>
+      <p>Type an entry, attach a certificate photo, then publish. Everything is saved in this browser as you type — nothing goes public until you publish.</p>
+    </div>
+    <div class="row-actions">
+      <a class="btn-sm" href="achievements.html" target="_blank" rel="noopener">Preview page &rarr;</a>
+      <span class="ed-badge">Local draft</span>
+    </div>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="tabEntries" aria-selected="true">Entries</button>
+    <button class="tab" role="tab" id="tabProfile" aria-selected="false">Profile &amp; links</button>
+    <button class="tab" role="tab" id="tabPublish" aria-selected="false">Publish</button>
+  </div>
+
+  <!-- ════════ ENTRIES ════════ -->
+  <section id="panelEntries">
+    <div class="card">
+      <h2 id="formTitle">New entry</h2>
+      <form id="entryForm" autocomplete="off">
+        <div class="grid2">
+          <div class="field">
+            <label for="fDate">Date</label>
+            <input type="date" id="fDate" required>
+          </div>
+          <div class="field">
+            <label for="fCategory">Category</label>
+            <select id="fCategory">
+              <option>Award</option>
+              <option>Certificate</option>
+              <option>Competition</option>
+              <option>Academic</option>
+              <option>Project</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="fTitle">Title</label>
+          <input type="text" id="fTitle" required placeholder="e.g. Dean's List — Semester 5">
+        </div>
+
+        <div class="field">
+          <label for="fDesc">Description <span class="hint">— what it was, what you did</span></label>
+          <textarea id="fDesc" placeholder="Two or three sentences is plenty."></textarea>
+        </div>
+
+        <div class="field">
+          <label for="fTags">Tags <span class="hint">— comma separated</span></label>
+          <input type="text" id="fTags" placeholder="UMK, hackathon, Python">
+        </div>
+
+        <div class="field">
+          <label for="fImage">Photo or certificate image <span class="hint">— resized automatically, stays private until published</span></label>
+          <input type="file" id="fImage" accept="image/*">
+          <div class="thumb hidden" id="thumbWrap">
+            <img id="thumbImg" alt="Selected image preview">
+            <button type="button" id="thumbClear">Remove</button>
+          </div>
+        </div>
+
+        <div class="row-actions">
+          <button type="submit" class="btn-sm btn-accent" id="saveBtn">Add entry</button>
+          <button type="button" class="btn-sm hidden" id="cancelEdit">Cancel edit</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>Entries in this draft</h2>
+      <div class="ed-list" id="entryList"></div>
+    </div>
+  </section>
+
+  <!-- ════════ PROFILE ════════ -->
+  <section id="panelProfile" class="hidden">
+    <div class="card">
+      <h2>Profile</h2>
+      <div class="field">
+        <label for="pName">Name</label>
+        <input type="text" id="pName">
+      </div>
+      <div class="field">
+        <label for="pHeadline">Headline</label>
+        <input type="text" id="pHeadline">
+      </div>
+      <div class="field">
+        <label for="pBio">Intro paragraph</label>
+        <textarea id="pBio"></textarea>
+      </div>
+      <div class="field">
+        <label for="pPhoto">Profile photo</label>
+        <input type="file" id="pPhoto" accept="image/*">
+        <div class="thumb hidden" id="pThumbWrap">
+          <img id="pThumbImg" alt="Profile photo preview">
+          <button type="button" id="pThumbClear">Remove</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Quick facts</h2>
+      <div class="ed-list" id="factList"></div>
+      <div class="row-actions">
+        <button type="button" class="btn-sm" id="addFact">+ Add fact</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Links</h2>
+      <div class="ed-list" id="linkList"></div>
+      <div class="row-actions">
+        <button type="button" class="btn-sm" id="addLink">+ Add link</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ PUBLISH ════════ -->
+  <section id="panelPublish" class="hidden">
+    <div class="card">
+      <h2>Step 1 — save the data file</h2>
+      <p style="font-size:.85rem;color:var(--muted);margin-bottom:14px">
+        Downloads <code style="font-family:'JetBrains Mono',monospace;color:#cfe6ff">achievements.js</code> with
+        everything above inside it. Copy it over the existing file in your project's <code style="font-family:'JetBrains Mono',monospace;color:#cfe6ff">data/</code> folder.
+      </p>
+      <div class="row-actions">
+        <button type="button" class="btn-sm btn-accent" id="downloadBtn">Download achievements.js</button>
+        <button type="button" class="btn-sm" id="copyBtn">Copy as text</button>
+      </div>
+      <div class="status" id="dlStatus"></div>
+    </div>
+
+    <div class="card publish">
+      <h2>Step 2 — publish straight to GitHub (optional)</h2>
+      <p style="font-size:.85rem;color:var(--muted);margin-bottom:14px">
+        Commits the file to your repository, so the live site updates in about a minute without touching a terminal.
+      </p>
+      <div class="grid2">
+        <div class="field">
+          <label for="gRepo">Repository <span class="hint">(owner/name)</span></label>
+          <input type="text" id="gRepo" placeholder="nhsnaa/nhsnaa.github.io">
+        </div>
+        <div class="field">
+          <label for="gPath">File path in repo</label>
+          <input type="text" id="gPath" value="data/achievements.js">
+        </div>
+      </div>
+      <div class="field">
+        <label for="gToken">Fine-grained personal access token <span class="hint">— Contents: Read and write on this repo only</span></label>
+        <input type="password" id="gToken" placeholder="github_pat_...">
+      </div>
+      <div class="row-actions">
+        <button type="button" class="btn-sm btn-accent" id="publishBtn">Publish now</button>
+        <button type="button" class="btn-sm btn-danger" id="forgetBtn">Forget token</button>
+      </div>
+      <p class="warn">
+        The token is kept in this browser's local storage only — it is never written into the site
+        files. Use a fine-grained token limited to this one repository, and never paste it anywhere else.
+      </p>
+      <div class="status" id="pubStatus"></div>
+    </div>
+
+    <div class="card">
+      <h2>Manage the draft</h2>
+      <div class="row-actions">
+        <button type="button" class="btn-sm" id="reloadBtn">Reload published version</button>
+        <button type="button" class="btn-sm btn-danger" id="clearBtn">Delete local draft</button>
+      </div>
+      <p class="warn">Reloading or deleting throws away unpublished edits in this browser.</p>
+      <div class="status" id="mgStatus"></div>
+    </div>
+  </section>
+</div>
+
+<script src="data/achievements.js"></script>
+<script>
+(() => {
+  'use strict';
+  const DRAFT_KEY = 'nh-achievements-draft-v1';
+  const TOKEN_KEY = 'nh-gh-token';
+  const $ = (s) => document.querySelector(s);
+  const el = (tag, cls, text) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  };
+
+  const clone = (o) => JSON.parse(JSON.stringify(o));
+  const published = window.ACHIEVEMENT_DATA || { profile: {}, achievements: [] };
+
+  let state;
+  try {
+    const raw = localStorage.getItem(DRAFT_KEY);
+    state = raw ? JSON.parse(raw) : clone(published);
+  } catch (e) {
+    state = clone(published);
+  }
+  if (!state.profile) state.profile = clone(published.profile || {});
+  if (!Array.isArray(state.achievements)) state.achievements = clone(published.achievements || []);
+  if (!Array.isArray(state.profile.facts)) state.profile.facts = [];
+  if (!Array.isArray(state.profile.links)) state.profile.links = [];
+
+  let editingId = null;
+  let pendingImage = null;
+
+  /* ---------- persistence ---------- */
+  const saveDraft = () => {
+    try { localStorage.setItem(DRAFT_KEY, JSON.stringify(state)); }
+    catch (e) { setStatus('dlStatus', 'Could not save the draft — the browser storage may be full.', 'err'); }
+  };
+
+  const setStatus = (id, msg, kind) => {
+    const box = document.getElementById(id);
+    box.textContent = msg;
+    box.className = 'status show' + (kind ? ' ' + kind : '');
+  };
+
+  /* ---------- image handling ---------- */
+  async function compress(file, maxDim = 1400, quality = 0.82) {
+    const bitmap = await new Promise((resolve, reject) => {
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Could not read that image.')); };
+      img.src = url;
+    });
+
+    const scale = Math.min(1, maxDim / Math.max(bitmap.width, bitmap.height));
+    const w = Math.round(bitmap.width * scale);
+    const h = Math.round(bitmap.height * scale);
+    const canvas = document.createElement('canvas');
+    canvas.width = w; canvas.height = h;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#0a0e17';
+    ctx.fillRect(0, 0, w, h);
+    ctx.drawImage(bitmap, 0, 0, w, h);
+
+    let q = quality;
+    let data = canvas.toDataURL('image/jpeg', q);
+    // keep each photo around 250 KB so the page stays quick
+    while (data.length > 340000 && q > 0.4) {
+      q -= 0.12;
+      data = canvas.toDataURL('image/jpeg', q);
+    }
+    return data;
+  }
+
+  /* ---------- entry form ---------- */
+  const form = $('#entryForm');
+
+  // a log entry cannot be in the future, and the picker should say so
+  $('#fDate').max = new Date().toISOString().slice(0, 10);
+
+  const resetForm = () => {
+    editingId = null;
+    pendingImage = null;
+    form.reset();
+    $('#fCategory').value = 'Award';
+    $('#formTitle').textContent = 'New entry';
+    $('#saveBtn').textContent = 'Add entry';
+    $('#cancelEdit').classList.add('hidden');
+    $('#thumbWrap').classList.add('hidden');
+    $('#thumbImg').src = '';
+  };
+
+  $('#fImage').addEventListener('change', async (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    try {
+      pendingImage = await compress(file);
+      $('#thumbImg').src = pendingImage;
+      $('#thumbWrap').classList.remove('hidden');
+    } catch (err) {
+      setStatus('dlStatus', err.message, 'err');
+    }
+  });
+
+  $('#thumbClear').addEventListener('click', () => {
+    pendingImage = null;
+    $('#fImage').value = '';
+    $('#thumbWrap').classList.add('hidden');
+    $('#thumbImg').src = '';
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const entry = {
+      id: editingId || 'e' + Date.now().toString(36),
+      date: $('#fDate').value,
+      category: $('#fCategory').value,
+      title: $('#fTitle').value.trim(),
+      description: $('#fDesc').value.trim(),
+      tags: $('#fTags').value.split(',').map((t) => t.trim()).filter(Boolean),
+      image: pendingImage || ''
+    };
+    if (!entry.title || !entry.date) return;
+
+    // guard against a mangled or absurd date (the picker normally prevents this)
+    const year = Number((entry.date || '').slice(0, 4));
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(entry.date) || year < 1960 || year > 2100) {
+      setStatus('dlStatus', 'That date looks wrong (' + entry.date + '). Pick it again from the calendar.', 'err');
+      return;
+    }
+
+    if (editingId) {
+      const i = state.achievements.findIndex((x) => x.id === editingId);
+      if (i >= 0) {
+        // keep the old photo unless a new one was chosen or removed
+        if (!pendingImage && $('#fImage').files.length === 0) {
+          entry.image = state.achievements[i].image || '';
+        }
+        state.achievements[i] = entry;
+      }
+    } else {
+      state.achievements.push(entry);
+    }
+
+    saveDraft();
+    resetForm();
+    renderList();
+  });
+
+  $('#cancelEdit').addEventListener('click', resetForm);
+
+  function editEntry(id) {
+    const e = state.achievements.find((x) => x.id === id);
+    if (!e) return;
+    editingId = id;
+    pendingImage = e.image || null;
+    $('#fDate').value = e.date || '';
+    $('#fCategory').value = e.category || 'Award';
+    $('#fTitle').value = e.title || '';
+    $('#fDesc').value = e.description || '';
+    $('#fTags').value = (e.tags || []).join(', ');
+    $('#formTitle').textContent = 'Editing entry';
+    $('#saveBtn').textContent = 'Save changes';
+    $('#cancelEdit').classList.remove('hidden');
+    if (e.image) {
+      $('#thumbImg').src = e.image;
+      $('#thumbWrap').classList.remove('hidden');
+    } else {
+      $('#thumbWrap').classList.add('hidden');
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function deleteEntry(id) {
+    state.achievements = state.achievements.filter((x) => x.id !== id);
+    if (editingId === id) resetForm();
+    saveDraft();
+    renderList();
+  }
+
+  function renderList() {
+    const box = $('#entryList');
+    box.innerHTML = '';
+    const list = state.achievements.slice().sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+    if (!list.length) {
+      box.appendChild(el('p', null, 'No entries yet — add one above.'));
+      return;
+    }
+
+    list.forEach((e) => {
+      const row = el('div', 'ed-item');
+
+      const when = el('span', 'when', e.date || '—');
+      const t = el('div', 't', e.title || 'Untitled');
+      t.appendChild(el('small', null, (e.category || 'Other') + (e.image ? ' · photo' : '')));
+
+      const acts = el('div', 'acts');
+      const edit = el('button', 'icon-btn', '✎');
+      edit.type = 'button';
+      edit.title = 'Edit';
+      edit.setAttribute('aria-label', 'Edit ' + (e.title || 'entry'));
+      edit.addEventListener('click', () => editEntry(e.id));
+
+      const del = el('button', 'icon-btn del', '×');
+      del.type = 'button';
+      del.title = 'Delete';
+      del.setAttribute('aria-label', 'Delete ' + (e.title || 'entry'));
+      del.addEventListener('click', () => {
+        if (confirm('Delete "' + (e.title || 'entry') + '"?')) deleteEntry(e.id);
+      });
+
+      acts.appendChild(edit);
+      acts.appendChild(del);
+
+      row.appendChild(when);
+      row.appendChild(t);
+      row.appendChild(acts);
+      box.appendChild(row);
+    });
+  }
+
+  /* ---------- profile ---------- */
+  const bindProfile = () => {
+    const p = state.profile;
+    $('#pName').value = p.name || '';
+    $('#pHeadline').value = p.headline || '';
+    $('#pBio').value = p.bio || '';
+    if (p.photo) {
+      $('#pThumbImg').src = p.photo;
+      $('#pThumbWrap').classList.remove('hidden');
+    }
+  };
+
+  const onProfileInput = (key, id) => {
+    $(id).addEventListener('input', (e) => {
+      state.profile[key] = e.target.value;
+      saveDraft();
+    });
+  };
+
+  onProfileInput('name', '#pName');
+  onProfileInput('headline', '#pHeadline');
+  onProfileInput('bio', '#pBio');
+
+  $('#pPhoto').addEventListener('change', async (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    try {
+      state.profile.photo = await compress(file, 900, 0.85);
+      $('#pThumbImg').src = state.profile.photo;
+      $('#pThumbWrap').classList.remove('hidden');
+      saveDraft();
+    } catch (err) {
+      setStatus('mgStatus', err.message, 'err');
+    }
+  });
+
+  $('#pThumbClear').addEventListener('click', () => {
+    state.profile.photo = '';
+    $('#pPhoto').value = '';
+    $('#pThumbWrap').classList.add('hidden');
+    saveDraft();
+  });
+
+  function renderFacts() {
+    const box = $('#factList');
+    box.innerHTML = '';
+    if (!state.profile.facts.length) {
+      box.appendChild(el('p', null, 'No facts yet.'));
+      return;
+    }
+    state.profile.facts.forEach((f, i) => {
+      const row = el('div', 'ed-item');
+      row.style.gridTemplateColumns = '1fr 1fr auto';
+
+      const a = el('input');
+      a.type = 'text'; a.value = f.label || ''; a.placeholder = 'Label';
+      a.addEventListener('input', () => { f.label = a.value; saveDraft(); });
+
+      const b = el('input');
+      b.type = 'text'; b.value = f.value || ''; b.placeholder = 'Value';
+      b.addEventListener('input', () => { f.value = b.value; saveDraft(); });
+
+      const del = el('button', 'icon-btn del', '×');
+      del.type = 'button';
+      del.addEventListener('click', () => {
+        state.profile.facts.splice(i, 1);
+        saveDraft(); renderFacts();
+      });
+
+      row.appendChild(a); row.appendChild(b); row.appendChild(del);
+      box.appendChild(row);
+    });
+  }
+
+  function renderLinks() {
+    const box = $('#linkList');
+    box.innerHTML = '';
+    if (!state.profile.links.length) {
+      box.appendChild(el('p', null, 'No links yet.'));
+      return;
+    }
+    state.profile.links.forEach((l, i) => {
+      const row = el('div', 'ed-item');
+      row.style.gridTemplateColumns = '1fr 1.6fr auto';
+
+      const a = el('input');
+      a.type = 'text'; a.value = l.label || ''; a.placeholder = 'Label (GitHub)';
+      a.addEventListener('input', () => { l.label = a.value; saveDraft(); });
+
+      const b = el('input');
+      b.type = 'url'; b.value = l.url || ''; b.placeholder = 'https://...';
+      b.addEventListener('input', () => { l.url = b.value; saveDraft(); });
+
+      const del = el('button', 'icon-btn del', '×');
+      del.type = 'button';
+      del.addEventListener('click', () => {
+        state.profile.links.splice(i, 1);
+        saveDraft(); renderLinks();
+      });
+
+      row.appendChild(a); row.appendChild(b); row.appendChild(del);
+      box.appendChild(row);
+    });
+  }
+
+  $('#addFact').addEventListener('click', () => {
+    state.profile.facts.push({ label: '', value: '' });
+    saveDraft(); renderFacts();
+  });
+  $('#addLink').addEventListener('click', () => {
+    state.profile.links.push({ label: '', url: '' });
+    saveDraft(); renderLinks();
+  });
+
+  /* ---------- tabs ---------- */
+  const tabs = [
+    ['tabEntries', 'panelEntries'],
+    ['tabProfile', 'panelProfile'],
+    ['tabPublish', 'panelPublish']
+  ];
+  tabs.forEach(([t, p]) => {
+    document.getElementById(t).addEventListener('click', () => {
+      tabs.forEach(([t2, p2]) => {
+        const on = t === t2;
+        document.getElementById(t2).setAttribute('aria-selected', String(on));
+        document.getElementById(p2).classList.toggle('hidden', !on);
+      });
+    });
+  });
+
+  /* ---------- export ---------- */
+  const fileContent = () =>
+    '/* Achievement log data — generated by admin.html */\n\n' +
+    'window.ACHIEVEMENT_DATA = ' + JSON.stringify(state, null, 2) + ';\n';
+
+  $('#downloadBtn').addEventListener('click', () => {
+    const blob = new Blob([fileContent()], { type: 'text/javascript' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'achievements.js';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    setStatus('dlStatus', 'Downloaded. Replace data/achievements.js with it, then reload the log page.', 'ok');
+  });
+
+  $('#copyBtn').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(fileContent());
+      setStatus('dlStatus', 'Copied. Paste it over data/achievements.js.', 'ok');
+    } catch (e) {
+      setStatus('dlStatus', 'Clipboard blocked by the browser — use the download instead.', 'err');
+    }
+  });
+
+  /* ---------- GitHub publish ---------- */
+  const TOKEN_NOTE = 'GitHub token';
+
+  if (localStorage.getItem(TOKEN_KEY)) $('#gToken').value = localStorage.getItem(TOKEN_KEY);
+
+  $('#forgetBtn').addEventListener('click', () => {
+    localStorage.removeItem(TOKEN_KEY);
+    $('#gToken').value = '';
+    setStatus('pubStatus', 'Token removed from this browser.', 'ok');
+  });
+
+  $('#publishBtn').addEventListener('click', async () => {
+    const token = $('#gToken').value.trim();
+    const repo = $('#gRepo').value.trim();
+    const path = $('#gPath').value.trim() || 'data/achievements.js';
+
+    if (!token || !repo.includes('/')) {
+      setStatus('pubStatus', 'Enter a repository as owner/name and a token first.', 'err');
+      return;
+    }
+    if (!confirm('Publish ' + state.achievements.length + ' entries to ' + repo + '?')) return;
+
+    localStorage.setItem(TOKEN_KEY, token);
+    const api = 'https://api.github.com/repos/' + repo + '/contents/' + path.split('/').map(encodeURIComponent).join('/');
+    const headers = {
+      'Authorization': 'Bearer ' + token,
+      'Accept': 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28'
+    };
+
+    setStatus('pubStatus', 'Reading the current file…');
+
+    try {
+      let sha;
+      const head = await fetch(api, { headers, cache: 'no-store' });
+      if (head.ok) {
+        const meta = await head.json();
+        sha = meta.sha;
+      } else if (head.status === 404) {
+        sha = undefined; // new file
+      } else if (head.status === 401 || head.status === 403) {
+        throw new Error('GitHub rejected the token (' + head.status + '). Check that it has Contents: Read and write.');
+      } else {
+        throw new Error('Could not read the file (' + head.status + ').');
+      }
+
+      setStatus('pubStatus', 'Committing…');
+
+      const body = {
+        message: 'Update achievement log (' + state.achievements.length + ' entries)',
+        content: btoa(unescape(encodeURIComponent(fileContent())))
+      };
+      if (sha) body.sha = sha;
+
+      const put = await fetch(api, {
+        method: 'PUT',
+        headers: { ...headers, 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+
+      if (!put.ok) {
+        const err = await put.json().catch(() => ({}));
+        throw new Error(err.message || ('Commit failed (' + put.status + ').'));
+      }
+
+      const res = await put.json();
+      setStatus('pubStatus', 'Published to ' + repo + '. Commit ' + res.commit.sha.slice(0, 7) +
+        ' — the live site updates in about a minute.', 'ok');
+    } catch (err) {
+      setStatus('pubStatus', err.message + ' (If this page is opened as a file:// page, try http://localhost instead.)', 'err');
+    }
+  });
+
+  /* ---------- manage ---------- */
+  $('#reloadBtn').addEventListener('click', () => {
+    if (!confirm('Discard unpublished edits and reload the published version?')) return;
+    state = clone(published);
+    if (!Array.isArray(state.profile.facts)) state.profile.facts = [];
+    if (!Array.isArray(state.profile.links)) state.profile.links = [];
+    saveDraft();
+    resetForm();
+    renderList(); renderFacts(); renderLinks(); bindProfile();
+    setStatus('mgStatus', 'Reloaded from data/achievements.js.', 'ok');
+  });
+
+  $('#clearBtn').addEventListener('click', () => {
+    if (!confirm('Delete the local draft? Published entries stay untouched.')) return;
+    localStorage.removeItem(DRAFT_KEY);
+    state = clone(published);
+    if (!Array.isArray(state.profile.facts)) state.profile.facts = [];
+    if (!Array.isArray(state.profile.links)) state.profile.links = [];
+    resetForm();
+    renderList(); renderFacts(); renderLinks(); bindProfile();
+    setStatus('mgStatus', 'Draft deleted. Showing the published data.', 'ok');
+  });
+
+  /* ---------- boot ---------- */
+  renderList();
+  renderFacts();
+  renderLinks();
+  bindProfile();
+
+  // used by the automated checks
+  window.__admin = { getState: () => clone(state), saveDraft };
+})();
+</script>
+</body>
+</html>

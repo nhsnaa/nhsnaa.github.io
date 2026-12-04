@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Achievement Log — Nurul Hasnaa' Binti Marmin</title>
+<meta name="description" content="A running record of awards, certificates, competitions and academic milestones — Nurul Hasnaa' Binti Marmin, BIT (Hons) Artificial Intelligence, UMK.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="log.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23070b14'/><text x='50' y='68' font-size='52' font-family='sans-serif' font-weight='700' fill='%2338e1ff' text-anchor='middle'>N</text></svg>">
+</head>
+<body class="log-page">
+
+<div class="bg-glow" aria-hidden="true"></div>
+<div class="bg-grid" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">NH</span>
+      <span class="brand-text">Nurul Hasnaa'</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="index.html#skills">Skills</a>
+      <a href="index.html#work">Projects</a>
+      <a href="achievements.html" class="active">Achievements</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <!-- ── Profile header ─────────────────────────────── -->
+  <section class="profile wrap" id="profile">
+    <div class="profile-photo" id="profilePhoto" aria-hidden="true">
+      <span id="profileInitials">NH</span>
+    </div>
+    <div class="profile-main">
+      <p class="eyebrow"><span class="dot"></span>Achievement log</p>
+      <h1 id="profileName">Nurul Hasnaa' Binti Marmin</h1>
+      <p class="profile-headline" id="profileHeadline"></p>
+      <p class="profile-bio" id="profileBio"></p>
+      <div class="profile-links" id="profileLinks"></div>
+      <ul class="profile-facts" id="profileFacts"></ul>
+    </div>
+  </section>
+
+  <!-- ── Log controls ───────────────────────────────── -->
+  <section class="logbar wrap">
+    <div class="filters" id="filters" role="group" aria-label="Filter achievements"></div>
+    <p class="log-count" id="logCount"></p>
+  </section>
+
+  <!-- ── The log ────────────────────────────────────── -->
+  <section class="log wrap" id="log" aria-live="polite">
+    <p class="log-empty" id="logEmpty" hidden>No entries yet.</p>
+    <div id="logBody"></div>
+  </section>
+
+  <section class="wrap log-foot">
+    <a class="btn btn-ghost" href="index.html">&larr; Back to portfolio</a>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p>&copy; <span id="year">2026</span> Nurul Hasnaa' Binti Marmin</p>
+    <p class="footer-sub">
+      <a class="quiet-link" href="admin.html" rel="nofollow">Add entry</a>
+      <span aria-hidden="true">&middot;</span> built by hand
+    </p>
+  </div>
+</footer>
+
+<!-- lightbox -->
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lb-close" id="lbClose" aria-label="Close">&times;</button>
+  <img id="lbImg" src="" alt="">
+</div>
+
+<script src="data/achievements.js"></script>
+<script src="log.js"></script>
+</body>
+</html>
