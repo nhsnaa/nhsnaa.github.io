@@ -131,6 +131,12 @@
     font-size:.78rem;color:#ffd9a8;border-left:2px solid rgba(255,180,80,.45);
     padding-left:11px;margin-top:10px;line-height:1.6;
   }
+  .banner{
+    display:flex;flex-direction:column;gap:10px;align-items:flex-start;
+    border:1px solid rgba(255,180,80,.4);border-left:3px solid rgba(255,180,80,.8);
+    background:rgba(255,180,80,.07);border-radius:12px;padding:14px 16px;margin-bottom:16px;
+    font-size:.84rem;color:#ffd9a8;line-height:1.55;
+  }
   .hidden{display:none!important}
   @media (max-width:640px){
     .grid2{grid-template-columns:1fr}
@@ -163,6 +169,8 @@
 
   <!-- ════════ ENTRIES ════════ -->
   <section id="panelEntries">
+    <div class="banner hidden" id="staleBanner"></div>
+
     <div class="card">
       <h2 id="formTitle">New entry</h2>
       <form id="entryForm" autocomplete="off">
@@ -211,8 +219,8 @@
         </div>
 
         <div class="field">
-          <label for="fImage">Photo or certificate image <span class="hint">— resized automatically, stays private until published</span></label>
-          <input type="file" id="fImage" accept="image/*">
+          <label for="fImage">Photo, certificate image or PDF <span class="hint">— page 1 of a PDF is used; resized automatically</span></label>
+          <input type="file" id="fImage" accept="image/*,.pdf,application/pdf">
           <div class="thumb hidden" id="thumbWrap">
             <img id="thumbImg" alt="Selected image preview">
             <button type="button" id="thumbClear">Remove</button>
@@ -333,6 +341,7 @@
 </div>
 
 <script src="data/achievements.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>
 (() => {
   'use strict';
@@ -363,6 +372,41 @@
 
   let editingId = null;
   let pendingImage = null;
+
+  /* A draft saved in an older session can be missing entries that were published since.
+     Warn, and offer a merge that only ever adds — never deletes. */
+  function missingPublished() {
+    const have = new Set(state.achievements.map((e) => e.id));
+    return (published.achievements || []).filter((e) => !have.has(e.id));
+  }
+
+  function renderStaleBanner() {
+    const box = $('#staleBanner');
+    if (!box) return;
+    const missing = missingPublished();
+    box.innerHTML = '';
+    if (!missing.length) { box.classList.add('hidden'); return; }
+
+    const names = missing.map((m) => m.title || 'untitled').slice(0, 3).join(', ');
+    const one = missing.length === 1;
+    box.appendChild(el('p', null,
+      'This draft is missing ' + missing.length + (one ? ' entry that is' : ' entries that are') +
+      ' already on the live site (' + names + (missing.length > 3 ? ', …' : '') +
+      '). Publishing now would remove ' + (one ? 'it' : 'them') + '.'));
+
+    const b = el('button', 'btn-sm btn-accent', 'Add them to this draft');
+    b.type = 'button';
+    b.addEventListener('click', () => {
+      const add = missingPublished();
+      state.achievements = state.achievements.concat(add);
+      saveDraft();
+      renderList();
+      renderStaleBanner();
+      setStatus('mgStatus', 'Added ' + add.length + ' published ' + (add.length === 1 ? 'entry' : 'entries') + ' to this draft.', 'ok');
+    });
+    box.appendChild(b);
+    box.classList.remove('hidden');
+  }
 
   /* ---------- persistence ---------- */
   const saveDraft = () => {
@@ -424,13 +468,47 @@
     $('#thumbImg').src = '';
   };
 
+  /* PDFs: render page 1 to an image so a certificate PDF can be dropped straight in */
+  async function pdfToImage(file) {
+    if (!window.pdfjsLib) {
+      throw new Error('The PDF reader did not load — check your connection, or take a screenshot and upload that instead.');
+    }
+    const buf = await file.arrayBuffer();
+    const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+    const page = await pdf.getPage(1);
+    const base = page.getViewport({ scale: 1 });
+    const scale = Math.min(3, 1800 / Math.max(base.width, base.height));
+    const viewport = page.getViewport({ scale });
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.round(viewport.width);
+    canvas.height = Math.round(viewport.height);
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    await Promise.race([
+      page.render({ canvasContext: ctx, viewport }).promise,
+      new Promise((_, reject) => setTimeout(
+        () => reject(new Error('That PDF took too long to draw — keep this tab in front and try again, or upload a screenshot instead.')),
+        25000))
+    ]);
+    return await new Promise((resolve, reject) => {
+      canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('Could not read that PDF.'))), 'image/jpeg', 0.92);
+    });
+  }
+
   $('#fImage').addEventListener('change', async (e) => {
     const file = e.target.files && e.target.files[0];
     if (!file) return;
     try {
-      pendingImage = await compress(file);
+      let source = file;
+      if (file.type === 'application/pdf' || /\.pdf$/i.test(file.name)) {
+        setStatus('dlStatus', 'Reading page 1 of the PDF…');
+        source = await pdfToImage(file);
+      }
+      pendingImage = await compress(source);
       $('#thumbImg').src = pendingImage;
       $('#thumbWrap').classList.remove('hidden');
+      setStatus('dlStatus', 'Image ready.', 'ok');
     } catch (err) {
       setStatus('dlStatus', err.message, 'err');
     }
@@ -481,6 +559,7 @@
     saveDraft();
     resetForm();
     renderList();
+    renderStaleBanner();
   });
 
   $('#cancelEdit').addEventListener('click', resetForm);
@@ -514,6 +593,7 @@
     if (editingId === id) resetForm();
     saveDraft();
     renderList();
+    renderStaleBanner();
   }
 
   function renderList() {
@@ -716,6 +796,11 @@
   });
 
   /* ---------- GitHub publish ---------- */
+  if (window.pdfjsLib) {
+    pdfjsLib.GlobalWorkerOptions.workerSrc =
+      'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  }
+
   const TOKEN_NOTE = 'GitHub token';
 
   if (localStorage.getItem(TOKEN_KEY)) $('#gToken').value = localStorage.getItem(TOKEN_KEY);
@@ -812,6 +897,7 @@
   });
 
   /* ---------- boot ---------- */
+  renderStaleBanner();
   renderList();
   renderFacts();
   renderLinks();
