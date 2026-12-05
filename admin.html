@@ -172,7 +172,7 @@
             <input type="date" id="fDate" required>
           </div>
           <div class="field">
-            <label for="fCategory">Category</label>
+            <label for="fCategory">Category <span class="hint">— Certificate also shows on the home page</span></label>
             <select id="fCategory">
               <option>Award</option>
               <option>Certificate</option>
@@ -187,6 +187,17 @@
         <div class="field">
           <label for="fTitle">Title</label>
           <input type="text" id="fTitle" required placeholder="e.g. Dean's List — Semester 5">
+        </div>
+
+        <div class="grid2">
+          <div class="field">
+            <label for="fIssuer">Issuer <span class="hint">— optional, who awarded it</span></label>
+            <input type="text" id="fIssuer" placeholder="e.g. Google, Coursera, UMK">
+          </div>
+          <div class="field">
+            <label for="fLink">Credential link <span class="hint">— optional, verification URL</span></label>
+            <input type="url" id="fLink" placeholder="https://coursera.org/verify/...">
+          </div>
         </div>
 
         <div class="field">
@@ -441,6 +452,8 @@
       title: $('#fTitle').value.trim(),
       description: $('#fDesc').value.trim(),
       tags: $('#fTags').value.split(',').map((t) => t.trim()).filter(Boolean),
+      issuer: $('#fIssuer').value.trim(),
+      link: $('#fLink').value.trim(),
       image: pendingImage || ''
     };
     if (!entry.title || !entry.date) return;
@@ -482,6 +495,8 @@
     $('#fTitle').value = e.title || '';
     $('#fDesc').value = e.description || '';
     $('#fTags').value = (e.tags || []).join(', ');
+    $('#fIssuer').value = e.issuer || '';
+    $('#fLink').value = e.link || '';
     $('#formTitle').textContent = 'Editing entry';
     $('#saveBtn').textContent = 'Save changes';
     $('#cancelEdit').classList.remove('hidden');
@@ -516,7 +531,10 @@
 
       const when = el('span', 'when', e.date || '—');
       const t = el('div', 't', e.title || 'Untitled');
-      t.appendChild(el('small', null, (e.category || 'Other') + (e.image ? ' · photo' : '')));
+      t.appendChild(el('small', null, (e.category || 'Other')
+        + (e.issuer ? ' · ' + e.issuer : '')
+        + (e.link ? ' · link' : '')
+        + (e.image ? ' · photo' : '')));
 
       const acts = el('div', 'acts');
       const edit = el('button', 'icon-btn', '✎');
