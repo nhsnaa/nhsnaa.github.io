@@ -96,6 +96,12 @@
     const dt = new Date(t);
     return `${dt.getDate()} ${MONTHS[dt.getMonth()]} ${dt.getFullYear()}`;
   };
+  const safeUrl = (u) => {
+    try {
+      const url = new URL(u);
+      return (url.protocol === 'http:' || url.protocol === 'https:') ? url.href : '';
+    } catch (e) { return ''; }
+  };
   const yearOf = (d) => {
     const m = /^(\d{4})/.exec(d || '');
     return m ? m[1] : 'Undated';
@@ -184,6 +190,17 @@
         const ul = el('ul', 'entry-tags');
         e.tags.forEach((t) => { if (t) ul.appendChild(el('li', null, t)); });
         main.appendChild(ul);
+      }
+
+      const href = safeUrl(e.link || '');
+      if (href) {
+        const label = /github\.com/i.test(href) ? 'View repository \u2197'
+          : (e.category === 'Certificate' ? 'View credential \u2197' : 'Open link \u2197');
+        const a = el('a', 'entry-link', label);
+        a.href = href;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        main.appendChild(a);
       }
 
       if (e.image) {

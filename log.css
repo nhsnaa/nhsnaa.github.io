@@ -170,3 +170,11 @@
 @media (max-width:420px){
   .entry-photo{max-width:100%}
 }
+
+/* link out from an entry (repository / credential) */
+.entry-link{
+  display:inline-block;width:fit-content;margin-top:2px;
+  font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--cyan);
+  border-bottom:1px solid transparent;transition:border-color .2s;
+}
+.entry-link:hover{border-bottom-color:rgba(56,225,255,.5)}
