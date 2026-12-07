@@ -1,19 +1,23 @@
 # Nurul Hasnaa' — personal site
 
-Two pages, no build step, no dependencies. Open `index.html` and it works.
+Static portfolio and project overviews, no build step or dependencies. Open `index.html` and it works.
 
 | File | What it is |
 |---|---|
 | `index.html` | Portfolio: hero, about, skills, projects, academic, contact |
 | `achievements.html` | Achievement log: profile header + filterable timeline |
+| `bananaid.html` | BananaID project overview and mobile-screen gallery |
+| `ila.html` | ILA project overview and interface gallery |
 | `admin.html` | Editor — type an entry, attach a photo, publish. Not linked from the public nav |
 | `data/achievements.js` | All log content: profile, facts, links and entries |
-| `styles.css` | Theme for the portfolio and both other pages |
+| `styles.css` | Shared theme for the portfolio and public pages |
+| `showcase.css` | Styles for project overview pages and image galleries |
 | `log.css` | Achievement-log specific styles |
 | `admin.html` (inline) | Editor-specific styles |
 | `script.js` | Portfolio nav, scroll reveal, active link |
 | `log.js` | Renders the log from `data/achievements.js` |
-| `assets/` | Screenshots used on the project cards |
+| `assets/showcase/` | Public-ready project screenshots grouped by project; sample records are blurred where needed |
+| `assets/bananaID/`, `assets/ILA/` | Source project images, grouped by project |
 
 ## Adding an achievement
 

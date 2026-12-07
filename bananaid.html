@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BananaID — Project Overview | Nurul Hasnaa'</title>
+<meta name="description" content="BananaID is a mobile AI project for identifying selected Malaysian banana varieties from a phone camera.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="showcase.css">
+</head>
+<body>
+<div class="bg-glow" aria-hidden="true"></div>
+<div class="bg-grid" aria-hidden="true"></div>
+<a class="skip-link" href="#main-content">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">NH</span><span class="brand-text">Nurul Hasnaa'</span></a>
+    <nav class="nav-links" id="navLinks" aria-label="Primary">
+      <a href="index.html#work">Projects</a>
+      <a href="index.html#about">About</a>
+      <a href="achievements.html">Achievements</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-controls="navLinks" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main-content" class="case-page">
+  <section class="case-hero wrap">
+    <a class="case-back" href="index.html#work">&larr; All projects</a>
+    <p class="eyebrow"><span class="dot"></span>Final Year Project &middot; Mobile AI</p>
+    <h1>BananaID</h1>
+    <p class="case-lede">A mobile app that identifies selected Malaysian banana varieties from a photo, with the model running on the device.</p>
+    <ul class="chips case-tags"><li>Flutter</li><li>ResNet50</li><li>TensorFlow Lite</li><li>Computer vision</li></ul>
+    <ul class="metrics case-metrics">
+      <li><strong>91.48%</strong><span>test accuracy · 176 images</span></li>
+      <li><strong>100%</strong><span>top-three accuracy</span></li>
+      <li><strong>76.6 ms</strong><span>mean on-device latency</span></li>
+    </ul>
+  </section>
+
+  <section class="case-summary wrap">
+    <div>
+      <p class="case-kicker">The project</p>
+      <h2>From camera scan to on-device prediction</h2>
+      <p>I prepared the image dataset, fine-tuned a ResNet50 classifier, converted it to TensorFlow Lite, and integrated inference into a Flutter app. The model recognizes five selected Malaysian varieties and a non-banana class.</p>
+    </div>
+    <figure class="case-result">
+      <img src="assets/bananaID/confusion-matrix.png" alt="Confusion matrix for the six BananaID classification classes" loading="lazy">
+      <figcaption>Held-out test set across six classes</figcaption>
+    </figure>
+  </section>
+
+  <section class="case-gallery wrap" id="screens">
+    <header class="sec-head">
+      <h2>App screens</h2>
+      <p class="sec-sub">The main flow, from sign-in and scanning to variety information and model results.</p>
+    </header>
+    <p class="gallery-note">Each image opens at full size. Demo profile details are hidden.</p>
+    <div class="screen-grid phone-grid">
+      <figure class="screen-card"><a href="assets/showcase/bananaid/login.jpeg" target="_blank" rel="noopener"><img src="assets/showcase/bananaid/login.jpeg" alt="BananaID sign-in screen" loading="lazy"></a><figcaption>Sign in</figcaption></figure>
+      <figure class="screen-card"><a href="assets/showcase/bananaid/dashboard.jpeg" target="_blank" rel="noopener"><img src="assets/showcase/bananaid/dashboard.jpeg" alt="BananaID home dashboard with demo profile name" loading="lazy"></a><figcaption>Home dashboard</figcaption></figure>
+      <figure class="screen-card"><a href="assets/showcase/bananaid/scan.jpeg" target="_blank" rel="noopener"><img src="assets/showcase/bananaid/scan.jpeg" alt="Screen for capturing or choosing a banana photo" loading="lazy"></a><figcaption>Scan a banana</figcaption></figure>
+      <figure class="screen-card"><a href="assets/showcase/bananaid/library.jpeg" target="_blank" rel="noopener"><img src="assets/showcase/bananaid/library.jpeg" alt="Library of Malaysian banana varieties" loading="lazy"></a><figcaption>Variety library</figcaption></figure>
+      <figure class="screen-card"><a href="assets/showcase/bananaid/history.jpeg" target="_blank" rel="noopener"><img src="assets/showcase/bananaid/history.jpeg" alt="History of previous banana scans" loading="lazy"></a><figcaption>Scan history</figcaption></figure>
+      <figure class="screen-card"><a href="assets/showcase/bananaid/settings.jpeg" target="_blank" rel="noopener"><img src="assets/showcase/bananaid/settings.jpeg" alt="BananaID settings screen with profile details hidden" loading="lazy"></a><figcaption>Settings</figcaption></figure>
+      <figure class="screen-card"><a href="assets/showcase/bananaid/AI_performance.jpeg" target="_blank" rel="noopener"><img src="assets/showcase/bananaid/AI_performance.jpeg" alt="Model performance and evaluation screen" loading="lazy"></a><figcaption>Model performance</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="case-next wrap">
+    <a class="btn btn-ghost" href="index.html#work">Back to all projects</a>
+    <a class="btn btn-primary" href="index.html#contact">Contact me</a>
+  </section>
+</main>
+
+<footer class="footer"><div class="wrap footer-inner"><p>&copy; <span id="year">2026</span> Nurul Hasnaa' Binti Marmin</p><p class="footer-sub"><a class="footer-link" href="achievements.html">Achievement log &rarr;</a></p></div></footer>
+<script src="script.js"></script>
+</body>
+</html>
