@@ -16,6 +16,7 @@
 
 <div class="bg-glow" aria-hidden="true"></div>
 <div class="bg-grid" aria-hidden="true"></div>
+<a class="skip-link" href="#main-content">Skip to content</a>
 
 <header class="nav" id="nav">
   <div class="wrap nav-inner">
@@ -23,20 +24,19 @@
       <span class="brand-mark">NH</span>
       <span class="brand-text">Nurul Hasnaa'</span>
     </a>
-    <nav class="nav-links" id="navLinks">
-      <a href="index.html">Home</a>
-      <a href="index.html#skills">Skills</a>
+    <nav class="nav-links" id="navLinks" aria-label="Primary">
       <a href="index.html#work">Projects</a>
-      <a href="achievements.html" class="active">Log</a>
+      <a href="index.html#about">About</a>
+      <a href="achievements.html" class="active">Achievements</a>
       <a href="index.html#contact">Contact</a>
     </nav>
-    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-controls="navLinks" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
   </div>
 </header>
 
-<main>
+<main id="main-content">
   <!-- ── Profile header ─────────────────────────────── -->
   <section class="profile wrap" id="profile">
     <div class="profile-photo" id="profilePhoto" aria-hidden="true">

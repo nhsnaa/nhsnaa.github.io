@@ -18,47 +18,43 @@
 
 <div class="bg-glow" aria-hidden="true"></div>
 <div class="bg-grid" aria-hidden="true"></div>
+<a class="skip-link" href="#main-content">Skip to content</a>
 
 <header class="nav" id="nav">
   <div class="wrap nav-inner">
-    <a class="brand" href="#top">
+    <a class="brand" href="#main-content">
       <span class="brand-mark">NH</span>
       <span class="brand-text">Nurul Hasnaa'</span>
     </a>
-    <nav class="nav-links" id="navLinks">
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
+    <nav class="nav-links" id="navLinks" aria-label="Primary">
       <a href="#work">Projects</a>
-      <a href="achievements.html">Log</a>
-      <a href="#academic">Academic</a>
+      <a href="#about">About</a>
+      <a href="achievements.html">Achievements</a>
       <a href="#contact">Contact</a>
     </nav>
-    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-controls="navLinks" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
   </div>
 </header>
 
-<main id="top">
+<main id="main-content">
 
   <!-- ─────────── HERO ─────────── -->
   <section class="hero wrap">
     <div class="hero-text">
       <p class="eyebrow"><span class="dot"></span>Universiti Malaysia Kelantan &middot; Final Year</p>
       <h1>Nurul Hasnaa'<br><span class="grad">Binti Marmin</span></h1>
-      <p class="hero-role">Bachelor of Information Technology (Hons) — Artificial Intelligence</p>
+      <p class="hero-role">AI student at Universiti Malaysia Kelantan</p>
       <p class="hero-lede">
-        I like putting machine learning where people can actually reach it. My final-year project
-        names Malaysian banana varieties from a phone camera; before that I helped lead a legal
-        assistant capstone that won first place at UMK's Lion's Lair. Mostly I build small systems
-        that work end to end — model, interface, database, deploy.
+        I build practical AI and software, from mobile machine learning to full-stack tools.
+        Currently seeking an industrial training placement for February–July 2027.
       </p>
       <div class="hero-cta">
-        <a class="btn btn-primary" href="#work">View my work</a>
-        <a class="btn btn-ghost" href="https://github.com/nhsnaa" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn btn-ghost" href="https://linkedin.com/in/nurul-hasnaa-binti-marmin" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn-primary" href="#work">Explore projects</a>
+        <a class="btn btn-ghost" href="assets/Nurul-Hasnaa-Resume.pdf" download="Nurul-Hasnaa-Resume.pdf">Download résumé</a>
+        <a class="btn btn-ghost" href="#contact">Get in touch</a>
       </div>
-      <p class="hero-note">Open to industrial training placements &mdash; Feb&nbsp;to&nbsp;Jul&nbsp;2027</p>
     </div>
 
     <div class="hero-panel" aria-hidden="true">
@@ -82,98 +78,42 @@
     </div>
   </section>
 
-  <!-- ─────────── STATS ─────────── -->
-  <section class="stats wrap" aria-label="Key figures">
-    <div class="stat"><strong>3.53</strong><span>CGPA</span></div>
-    <div class="stat"><strong>91.5%</strong><span>FYP model accuracy</span></div>
-    <div class="stat"><strong>1st</strong><span>Lion's Lair 2026</span></div>
-    <div class="stat"><strong>6</strong><span>Projects built</span></div>
-  </section>
-
   <!-- ─────────── ABOUT ─────────── -->
   <section class="section wrap" id="about">
     <header class="sec-head">
-      <span class="sec-num">01</span>
       <h2>About</h2>
     </header>
     <div class="about-grid">
       <div class="about-body">
         <p>
-          I am a final-year Information Technology (Artificial Intelligence) student at Universiti
-          Malaysia Kelantan, from Sabah. My work sits in the practical half of AI: training models
-          that are small enough to run on a phone, wiring them into an interface someone can use,
-          and measuring whether the result actually holds up.
+          I’m a final-year Bachelor of Information Technology (Hons) student specializing in
+          Artificial Intelligence at Universiti Malaysia Kelantan. I enjoy taking projects from
+          an idea through implementation and evaluation, especially computer vision and mobile AI.
         </p>
-        <p>
-          My final-year project is <strong>BananaID</strong>, a mobile system that identifies selected
-          Malaysian banana varieties from a camera photo. I built the dataset pipeline, trained the
-          classifier, converted it to TensorFlow&nbsp;Lite for on-device inference, and evaluated it on a
-          held-out test set of 176 images across six classes.
-        </p>
-        <p>
-          Outside the FYP I have been the lead system architect on an AI legal assistant capstone
-          (full-stack, database design, SDLC documentation and usability testing), and I have built a
-          community complaint portal that classifies incoming reports automatically. I document as I
-          go, because the handover matters as much as the demo.
-        </p>
+        <h3 class="about-subhead">Tools I use</h3>
+        <ul class="chips">
+          <li>Python</li><li>TensorFlow</li><li>Flutter</li><li>JavaScript</li>
+          <li>Flask</li><li>MySQL</li><li>OpenCV</li><li>Git</li>
+        </ul>
       </div>
       <aside class="about-card">
         <h3>Currently</h3>
         <ul class="fact-list">
           <li><span>Degree</span><b>BIT (Hons) — AI</b></li>
-          <li><span>Stage</span><b>Final year, FYP2</b></li>
-          <li><span>Focus</span><b>Computer vision, mobile AI</b></li>
-          <li><span>Looking for</span><b>Internship 2027</b></li>
+          <li><span>CGPA</span><b>3.53</b></li>
+          <li><span>Focus</span><b>AI &amp; software</b></li>
+          <li><span>Placement</span><b>Feb–Jul 2027</b></li>
           <li><span>Based in</span><b>Sabah, Malaysia</b></li>
         </ul>
       </aside>
     </div>
   </section>
 
-  <!-- ─────────── SKILLS ─────────── -->
-  <section class="section wrap" id="skills">
-    <header class="sec-head">
-      <span class="sec-num">02</span>
-      <h2>What I work with</h2>
-    </header>
-    <div class="skill-grid">
-      <article class="skill-card">
-        <h3><span>01</span>Machine learning</h3>
-        <ul class="chips">
-          <li>Python</li><li>TensorFlow / Keras</li><li>TensorFlow Lite</li>
-          <li>scikit-learn</li><li>NumPy</li><li>pandas</li><li>OpenCV</li>
-          <li>CNN training</li><li>Data augmentation</li><li>Model evaluation</li>
-        </ul>
-      </article>
-      <article class="skill-card">
-        <h3><span>02</span>Mobile &amp; frontend</h3>
-        <ul class="chips">
-          <li>Flutter</li><li>Dart</li><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Responsive UI</li>
-        </ul>
-      </article>
-      <article class="skill-card">
-        <h3><span>03</span>Backend &amp; data</h3>
-        <ul class="chips">
-          <li>Flask</li><li>FastAPI</li><li>MySQL</li><li>Firebase</li>
-          <li>SQL schema design</li><li>REST APIs</li><li>n8n automation</li>
-        </ul>
-      </article>
-      <article class="skill-card">
-        <h3><span>04</span>Tools &amp; practice</h3>
-        <ul class="chips">
-          <li>Git</li><li>GitHub</li><li>Android Studio</li><li>VS Code</li>
-          <li>Figma</li><li>KNIME</li><li>SDLC documentation</li><li>SUS testing</li>
-        </ul>
-      </article>
-    </div>
-  </section>
-
   <!-- ─────────── PROJECTS ─────────── -->
   <section class="section wrap" id="work">
     <header class="sec-head">
-      <span class="sec-num">03</span>
       <h2>Projects</h2>
-      <p class="sec-sub">Six things I have built, from a trained classifier to a database schema.</p>
+      <p class="sec-sub">A few projects that show how I approach AI and software.</p>
     </header>
 
     <!-- Featured -->
@@ -183,20 +123,13 @@
         <h3>BananaID — Malaysian banana variety identification</h3>
         <p>
           A mobile app that identifies selected Malaysian banana varieties from a single photo.
-          I handled the whole pipeline: dataset preparation and augmentation, ResNet50 fine-tuning,
-          conversion to TensorFlow&nbsp;Lite, an on-device inference service in Flutter, and a written
-          evaluation of the deployed model.
+          I built the dataset, fine-tuned ResNet50, converted it to TensorFlow Lite and integrated
+          on-device inference in Flutter.
         </p>
         <ul class="metrics">
           <li><strong>91.48%</strong><span>test accuracy &middot; 176 images</span></li>
-          <li><strong>100%</strong><span>top-3 accuracy</span></li>
           <li><strong>76.6&nbsp;ms</strong><span>mean on-device latency</span></li>
         </ul>
-        <p class="note">
-          Classes: Cavendish, Pisang Mas, Pisang Raja Udang, Pisang Shaba, Pisang Tanduk, non-banana.
-          Evaluated under both nearest and bilinear resize to check how the model behaves on
-          real camera frames rather than clean test images.
-        </p>
       </div>
       <figure class="feature-figure">
         <img src="assets/confusion-matrix.png" alt="Confusion matrix of the BananaID ResNet50 model across six classes" loading="lazy">
@@ -204,7 +137,7 @@
       </figure>
     </article>
 
-    <div class="project-grid">
+    <div class="project-grid featured-projects">
 
       <article class="project">
         <div class="project-top">
@@ -213,11 +146,7 @@
         </div>
         <h3>AI Legal Assistant</h3>
         <p class="emphasis">1st Place &amp; Best Project — UMK Lion's Lair 2026</p>
-        <p>
-          Capstone project where I was lead system architect: full-stack development, database
-          schema, backend logic, and the complete SDLC documentation. Closed the loop with System
-          Usability Scale testing on real users.
-        </p>
+        <p>I led the system architecture and full-stack build, including database design and usability testing.</p>
         <ul class="chips small">
           <li>Full-stack</li><li>DB design</li><li>SDLC</li><li>SUS</li>
         </ul>
@@ -230,11 +159,7 @@
           <span class="project-year">2026</span>
         </div>
         <h3>Community Complaint Portal</h3>
-        <p>
-          Complaint and status-tracking portal for a residential area, with automatic AI
-          categorisation of each report, an admin panel for assigning officers, duplicate-report
-          detection, and status notifications to residents.
-        </p>
+        <p>A community reporting portal with AI categorisation, duplicate detection, officer assignment and status updates.</p>
         <ul class="chips small">
           <li>JavaScript</li><li>AI classification</li><li>n8n</li><li>Admin panel</li>
         </ul>
@@ -242,151 +167,73 @@
         <a class="project-link" href="https://github.com/nhsnaa/RTK-Complaint-UMK-P01" target="_blank" rel="noopener">View repository &rarr;</a>
       </article>
 
-      <article class="project">
-        <div class="project-top">
-          <span class="badge">IoT</span>
-        </div>
-        <h3>Automatic Clothesline</h3>
-        <p>
-          An ESP8266 NodeMCU system that reads rain and environmental sensors and drives a motor to
-          retract the clothesline on its own — someone's laundry, protected without a phone in hand.
-        </p>
-        <ul class="chips small">
-          <li>ESP8266</li><li>Sensors</li><li>Motor control</li><li>Embedded C++</li>
-        </ul>
-        <p class="project-meta">Coursework &middot; hardware build</p>
-      </article>
-
-      <article class="project">
-        <div class="project-top">
-          <span class="badge">Mobile</span>
-          <span class="project-year">2025</span>
-        </div>
-        <h3>Movie Streaming App</h3>
-        <p>
-          A Flutter streaming application — browse a catalogue, view details, and play media, built
-          to practise state management and API-driven UI in a mobile context.
-        </p>
-        <ul class="chips small">
-          <li>Flutter</li><li>Dart</li><li>REST API</li>
-        </ul>
-        <a class="project-link" href="https://github.com/nhsnaa/streaming_app" target="_blank" rel="noopener">View repository &rarr;</a>
-      </article>
-
-      <article class="project">
-        <div class="project-top">
-          <span class="badge">Database</span>
-        </div>
-        <h3>Travel Booking Database</h3>
-        <p>
-          A normalised relational schema for a travel booking system, with the SQL queries behind
-          booking, availability and reporting — designed to hold up under foreign keys rather than
-          just look tidy.
-        </p>
-        <ul class="chips small">
-          <li>MySQL</li><li>Normalisation</li><li>SQL</li><li>ERD</li>
-        </ul>
-        <p class="project-meta">Coursework &middot; database systems</p>
-      </article>
-
-      <article class="project">
-        <div class="project-top">
-          <span class="badge">Web</span>
-        </div>
-        <h3>Flask User Management System</h3>
-        <p>
-          Sign-up and sign-in flow built on Flask with MySQL, including form validation, password
-          handling and per-user session state — the parts that a demo usually skips.
-        </p>
-        <ul class="chips small">
-          <li>Flask</li><li>MySQL</li><li>Python</li><li>Sessions</li>
-        </ul>
-        <p class="project-meta">Coursework &middot; web development</p>
-      </article>
-
     </div>
-  </section>
 
-  <!-- ─────────── CERTIFICATIONS ─────────── -->
-  <section class="section wrap" id="certifications" hidden>
-    <header class="sec-head">
-      <span class="sec-num">04</span>
-      <h2>Certifications</h2>
-      <p class="sec-sub">Courses and credentials I have completed, newest first. Click a certificate image to view it larger.</p>
-    </header>
-    <div class="cert-grid" id="certGrid"></div>
-  </section>
-
-  <!-- ─────────── ACADEMIC ─────────── -->
-  <section class="section wrap" id="academic">
-    <header class="sec-head">
-      <span class="sec-num">05</span>
-      <h2>Academic &amp; awards</h2>
-    </header>
-
-    <div class="two-col">
-      <div class="timeline">
-        <article class="tl-item">
-          <span class="tl-dot"></span>
-          <p class="tl-year">2026 — 2027</p>
-          <h3>Final Year Project: BananaID</h3>
-          <p>
-            Mobile-based AI system for identifying selected Malaysian banana varieties.
-            Supervisor: Dr. Muhammad Akmal Bin Remli. Currently in the evaluation and
-            writing stage.
-          </p>
+    <details class="more-projects">
+      <summary>Show more projects</summary>
+      <div class="project-grid">
+        <article class="project">
+          <div class="project-top"><span class="badge">IoT</span></div>
+          <h3>Automatic Clothesline</h3>
+          <p>ESP8266 system that uses rain and environmental sensors to retract a clothesline automatically.</p>
+          <ul class="chips small">
+            <li>ESP8266</li><li>Sensors</li><li>Motor control</li><li>Embedded C++</li>
+          </ul>
+          <p class="project-meta">Coursework &middot; hardware build</p>
         </article>
-        <article class="tl-item">
-          <span class="tl-dot"></span>
-          <p class="tl-year">2026</p>
-          <h3>Bachelor of Information Technology (Hons), Artificial Intelligence</h3>
-          <p>
-            Universiti Malaysia Kelantan. Current CGPA 3.53. Coursework across machine learning,
-            data mining, software engineering and database systems.
-          </p>
+
+        <article class="project">
+          <div class="project-top">
+            <span class="badge">Mobile</span>
+            <span class="project-year">2025</span>
+          </div>
+          <h3>Movie Streaming App</h3>
+          <p>Flutter app for browsing a catalogue, viewing titles and playing media from an API.</p>
+          <ul class="chips small">
+            <li>Flutter</li><li>Dart</li><li>REST API</li>
+          </ul>
+          <a class="project-link" href="https://github.com/nhsnaa/streaming_app" target="_blank" rel="noopener">View repository &rarr;</a>
         </article>
-        <article class="tl-item">
-          <span class="tl-dot"></span>
-          <p class="tl-year">Feb — Jul 2027</p>
-          <h3>Industrial Training</h3>
-          <p>
-            A 24-week placement, seeking a role in applied AI, data or software delivery.
-          </p>
+
+        <article class="project">
+          <div class="project-top"><span class="badge">Database</span></div>
+          <h3>Travel Booking Database</h3>
+          <p>Normalised MySQL schema and queries for bookings, availability and reporting.</p>
+          <ul class="chips small">
+            <li>MySQL</li><li>Normalisation</li><li>SQL</li><li>ERD</li>
+          </ul>
+          <p class="project-meta">Coursework &middot; database systems</p>
+        </article>
+
+        <article class="project">
+          <div class="project-top"><span class="badge">Web</span></div>
+          <h3>Flask User Management System</h3>
+          <p>Flask and MySQL sign-in system with input validation and per-user sessions.</p>
+          <ul class="chips small">
+            <li>Flask</li><li>MySQL</li><li>Python</li><li>Sessions</li>
+          </ul>
+          <p class="project-meta">Coursework &middot; web development</p>
         </article>
       </div>
-
-      <aside class="award-card">
-        <p class="award-label">Award</p>
-        <h3>Lion's Lair 2026</h3>
-        <p class="award-sub">Universiti Malaysia Kelantan</p>
-        <ul class="award-list">
-          <li><span>1st Place</span> — overall competition winner</li>
-          <li><span>Best Project</span> — AI Legal Assistant</li>
-        </ul>
-        <p class="award-note">
-          Recognised for leading an AI-powered legal assistant from requirements through
-          deployment, including user-facing usability evaluation.
-        </p>
-      </aside>
-    </div>
+    </details>
   </section>
 
   <!-- ─────────── CONTACT ─────────── -->
   <section class="section wrap" id="contact">
     <header class="sec-head">
-      <span class="sec-num">06</span>
       <h2>Contact</h2>
     </header>
     <div class="contact">
       <div class="contact-text">
         <h3>Let's talk about a placement.</h3>
-        <p>
-          I am looking for an industrial training placement from February to July 2027, in applied
-          AI, data or software engineering. If you want to see code, the repositories below are the
-          fastest route.
-        </p>
+        <p>Seeking an industrial training placement in applied AI, data or software engineering, February–July 2027.</p>
       </div>
       <div class="contact-links">
+        <a class="contact-card" href="mailto:hasnaamrmin@gmail.com">
+          <span class="ci" aria-hidden="true">@</span>
+          <span class="ct"><b>Email</b><em>hasnaamrmin@gmail.com</em></span>
+          <span class="arrow" aria-hidden="true">&rarr;</span>
+        </a>
         <a class="contact-card" href="https://github.com/nhsnaa" target="_blank" rel="noopener">
           <span class="ci" aria-hidden="true">
             <svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
@@ -419,6 +266,5 @@
 
 <script src="data/achievements.js"></script>
 <script src="script.js"></script>
-<script src="certs.js"></script>
 </body>
 </html>
