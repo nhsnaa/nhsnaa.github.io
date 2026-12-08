@@ -7,6 +7,7 @@ Static portfolio and project overviews, no build step or dependencies. Open `ind
 | `index.html` | Portfolio: hero, about, skills, projects, academic, contact |
 | `achievements.html` | Achievement log: profile header + filterable timeline |
 | `bananaid.html` | BananaID project overview and mobile-screen gallery |
+| `clothesline.html` | Smart Rain Clothesline overview, team, and build photos |
 | `ila.html` | ILA project overview and interface gallery |
 | `streaming-app.html` | Movie streaming app overview and screenshot gallery |
 | `travel-app.html` | Travel booking app overview with embedded Figma design |
