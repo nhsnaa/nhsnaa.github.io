@@ -9,6 +9,7 @@ Static portfolio and project overviews, no build step or dependencies. Open `ind
 | `bananaid.html` | BananaID project overview and mobile-screen gallery |
 | `ila.html` | ILA project overview and interface gallery |
 | `streaming-app.html` | Movie streaming app overview and screenshot gallery |
+| `travel-app.html` | Travel booking app overview with embedded Figma design |
 | `admin.html` | Editor — type an entry, attach a photo, publish. Not linked from the public nav |
 | `data/achievements.js` | All log content: profile, facts, links and entries |
 | `styles.css` | Shared theme for the portfolio and public pages |
