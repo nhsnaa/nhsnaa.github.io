@@ -18,8 +18,19 @@ Static portfolio and project overviews, no build step or dependencies. Open `ind
 | `admin.html` (inline) | Editor-specific styles |
 | `script.js` | Portfolio nav, scroll reveal, active link |
 | `log.js` | Renders the log from `data/achievements.js` |
-| `assets/showcase/` | Public-ready project screenshots grouped by project; sample records are blurred where needed |
-| `assets/bananaID/`, `assets/ILA/` | Source project images, grouped by project |
+| `assets/projects/<project>/screens/` | Public-ready screenshots, grouped by project |
+| `assets/projects/<project>/team/` | Optional project team photos; use one descriptive image per photo |
+| `assets/projects/bananaid/results/` | Public model results and diagrams |
+| `assets/achievements/evidence/` | Award and achievement photos used by the achievement log |
+| `assets/achievements/certificates/` | Public certificate images used by the achievement log |
+| `assets/profile/` | Public résumé linked from the portfolio |
+| `assets/source/` | Local originals and private documents; ignored by Git and not published |
+
+Project team photos belong under that project's `team/` folder, for example
+`assets/projects/ila/team/ila-team-lions-lair.jpg`. Add a short caption and alt text
+in the project page to explain who is pictured and your role. If a group photo is
+already used as achievement evidence, keep one copy and reference the same image
+from both pages instead of duplicating it.
 
 ## Adding an achievement
 

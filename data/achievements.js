@@ -56,7 +56,7 @@ window.ACHIEVEMENT_DATA = {
         "AI legal assistant",
         "Full-stack"
       ],
-      "image": "assets/log/lion-lair-2026.jpg"
+      "image": "assets/achievements/evidence/lion-lair-2026.jpg"
     },
     {
       "id": "fyp-bananaid",
@@ -70,7 +70,7 @@ window.ACHIEVEMENT_DATA = {
         "Flutter",
         "FYP"
       ],
-      "image": "assets/log/fyp-bananaid.jpg"
+      "image": "assets/achievements/evidence/fyp-bananaid.jpg"
     },
     {
       "id": "complaint-portal",
@@ -84,7 +84,7 @@ window.ACHIEVEMENT_DATA = {
         "n8n",
         "Admin panel"
       ],
-      "image": "assets/log/complaint-portal.jpg"
+      "image": "assets/achievements/evidence/complaint-portal.jpg"
     },
     {
       "id": "emx96lj5z",
@@ -95,7 +95,7 @@ window.ACHIEVEMENT_DATA = {
       "tags": [
         "Capstone"
       ],
-      "image": "assets/log/emx96lj5z.jpg",
+      "image": "assets/achievements/evidence/emx96lj5z.jpg",
       "link": "https://github.com/nhsnaa/ILA"
     },
     {
@@ -110,7 +110,7 @@ window.ACHIEVEMENT_DATA = {
       ],
       "issuer": "AIBIG, Universiti Malaysia Kelantan",
       "link": "",
-      "image": "assets/certs/ainex-2026.jpg"
+      "image": "assets/achievements/certificates/ainex-2026.jpg"
     },
     {
       "id": "emxa3y9us",
@@ -125,7 +125,7 @@ window.ACHIEVEMENT_DATA = {
       ],
       "issuer": "Faculty of Computer Science, IBI Kosgoro 1957",
       "link": "",
-      "image": "assets/certs/mobility-2026.jpg"
+      "image": "assets/achievements/certificates/mobility-2026.jpg"
     }
   ]
 };
