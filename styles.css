@@ -429,6 +429,7 @@ main,.nav,.footer{position:relative;z-index:1}
   box-shadow:0 14px 30px -18px rgba(0,0,0,.9);
   transition:transform .4s var(--ease),border-color .3s;
 }
+.project-shot-overview{aspect-ratio:16/9;object-fit:cover;object-position:top}
 .project-shot-phone{display:block;width:100%;height:320px;object-fit:contain;background:#111;border:1px solid var(--line-strong);border-radius:9px;margin-top:8px}
 .project:hover .project-shot{border-color:rgba(56,225,255,.3);transform:scale(1.015)}
 
