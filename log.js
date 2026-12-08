@@ -29,10 +29,23 @@
 
     if (!draft || !Array.isArray(draft.achievements)) return base;
 
-    // Draft wins only if the editor marked it unpublished.
+    // Keep browser-only edits, but include anything published after this draft
+    // was saved so a stale local copy cannot hide newer links or achievements.
+    const draftProfile = draft.profile || {};
+    const profile = { ...base.profile, ...draftProfile };
+    const draftLinks = Array.isArray(draftProfile.links) ? draftProfile.links : [];
+    const publishedLinks = Array.isArray(base.profile.links) ? base.profile.links : [];
+    profile.links = draftLinks.concat(publishedLinks.filter((link) =>
+      !draftLinks.some((existing) => existing.url === link.url || existing.label === link.label)
+    ));
+
+    const entryKey = (entry) => entry.id || `${entry.title || ''}|${entry.date || ''}`;
+    const draftKeys = new Set(draft.achievements.map(entryKey));
+    const newlyPublished = (base.achievements || []).filter((entry) => !draftKeys.has(entryKey(entry)));
+
     return {
-      profile: { ...base.profile, ...(draft.profile || {}) },
-      achievements: draft.achievements
+      profile,
+      achievements: draft.achievements.concat(newlyPublished)
     };
   }
 
