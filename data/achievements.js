@@ -126,6 +126,44 @@ window.ACHIEVEMENT_DATA = {
       "issuer": "Faculty of Computer Science, IBI Kosgoro 1957",
       "link": "",
       "image": "assets/achievements/certificates/mobility-2026.jpg"
+    },
+    {
+      "id": "deans-list-semester-2",
+      "date": "",
+      "category": "Academic",
+      "title": "Dean's List — Semester 2",
+      "description": "Received Dean's List recognition for Semester 2 with a CGPA of 3.70.",
+      "tags": [
+        "Dean's List",
+        "Semester 2",
+        "CGPA 3.70"
+      ],
+      "image": "assets/achievements/evidence/deans-list-semester-2.png"
+    },
+    {
+      "id": "stpm-pelajar-cemerlang",
+      "date": "",
+      "category": "Academic",
+      "title": "STPM Pelajar Cemerlang",
+      "description": "Recognised as a Pelajar Cemerlang (Outstanding Student) at an STPM recognition ceremony.",
+      "tags": [
+        "STPM",
+        "Academic recognition"
+      ],
+      "image": "assets/achievements/evidence/stpm-pelajar-cemerlang.png"
+    },
+    {
+      "id": "hostel-room-decoration-first-place",
+      "date": "",
+      "category": "Competition",
+      "title": "1st Place — Hostel Room Decoration Competition",
+      "description": "My hostel team placed first in a dormitory decoration competition after working together to decorate our room.",
+      "tags": [
+        "Hostel activity",
+        "Teamwork",
+        "Competition"
+      ],
+      "image": "assets/achievements/evidence/hostel-room-decoration-first-place.png"
     }
   ]
 };

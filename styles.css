@@ -376,6 +376,8 @@ main,.nav,.footer{position:relative;z-index:1}
 .project-preview{border-top:1px solid var(--line);padding-top:10px;margin-top:2px}
 .project-preview summary{cursor:pointer;color:var(--cyan);font-size:.78rem}
 .project-preview summary:hover{text-decoration:underline}
+.project-team-photo{display:block;width:100%;height:auto;max-height:420px;object-fit:cover;border:1px solid var(--line-strong);border-radius:9px;margin-top:10px}
+.project-photo-caption{margin:6px 0 0;color:var(--muted-2);font-size:.74rem}
 .interface-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
 .interface-gallery.two-shot{grid-template-columns:repeat(2,minmax(0,1fr))}
 .interface-gallery figure{margin:0;min-width:0}
