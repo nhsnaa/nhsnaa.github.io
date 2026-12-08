@@ -40,6 +40,10 @@ window.ACHIEVEMENT_DATA = {
       {
         "label": "Intelligent Legal Assistant (ILA)",
         "url": "https://legal-assistant-jaap.onrender.com"
+      },
+      {
+        "label": "Streaming App",
+        "url": "https://nhsnaa.github.io/streaming_app/"
       }
     ]
   },
