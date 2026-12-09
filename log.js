@@ -163,6 +163,9 @@
       (activeFilter === 'All' ? '' : ` · ${activeFilter}`);
 
     if (!list.length) {
+      empty.textContent = activeFilter === 'All'
+        ? 'No achievement entries yet.'
+        : `No entries in ${activeFilter} yet.`;
       empty.hidden = false;
       return;
     }

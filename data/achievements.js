@@ -25,7 +25,7 @@ window.ACHIEVEMENT_DATA = {
       },
       {
         "label": "Next",
-        "value": "Internship, Feb–Jul 2027"
+      "value": "Internship, 31 Jan–17 Jul 2027"
       }
     ],
     "links": [
@@ -53,7 +53,7 @@ window.ACHIEVEMENT_DATA = {
       "date": "2026-06-15",
       "category": "Award",
       "title": "1st Place & Best Project — Lion's Lair 2026",
-      "description": "Won the overall competition and the Best Project award with an AI-powered legal assistant capstone. I led system architecture: full-stack development, database schema, backend logic, the complete SDLC documentation, and a System Usability Scale evaluation with real users.",
+      "description": "Won the overall competition and Best Project award with an AI-powered legal practice-management capstone that includes a legal-query chatbot. I led system architecture and full-stack development, designed database schemas and backend logic for scheduling and chatbot features, documented the SDLC, and evaluated usability with real users.",
       "tags": [
         "Lion's Lair",
         "UMK",
