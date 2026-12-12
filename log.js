@@ -35,9 +35,11 @@
     const profile = { ...base.profile, ...draftProfile };
     const draftLinks = Array.isArray(draftProfile.links) ? draftProfile.links : [];
     const publishedLinks = Array.isArray(base.profile.links) ? base.profile.links : [];
-    profile.links = draftLinks.concat(publishedLinks.filter((link) =>
-      !draftLinks.some((existing) => existing.url === link.url || existing.label === link.label)
-    ));
+    // Published links take precedence by label so an older browser draft
+    // cannot keep showing a superseded URL (for example, a previous LinkedIn).
+    profile.links = draftLinks.filter((existing) =>
+      !publishedLinks.some((link) => link.label === existing.label)
+    ).concat(publishedLinks);
 
     const entryKey = (entry) => entry.id || `${entry.title || ''}|${entry.date || ''}`;
     const draftKeys = new Set(draft.achievements.map(entryKey));
