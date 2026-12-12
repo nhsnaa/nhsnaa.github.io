@@ -35,7 +35,7 @@ window.ACHIEVEMENT_DATA = {
       },
       {
         "label": "LinkedIn",
-        "url": "https://linkedin.com/in/nurul-hasnaa-binti-marmin"
+        "url": "https://www.linkedin.com/in/hsnaa"
       },
       {
         "label": "Intelligent Legal Assistant (ILA)",
